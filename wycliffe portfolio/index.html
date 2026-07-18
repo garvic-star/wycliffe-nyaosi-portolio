@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wycliffe Nyaosi — Mathematics, Data &amp; Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#f3efe4;
+    --ink-soft:#cfc9ba;
+    --paper:#0a0e17;
+    --paper-dim:#12172a;
+    --line:#28324a;
+    --gold:#e0aa4e;
+    --teal:#45b6ab;
+    --text:#d7d2c4;
+    --text-mute:#98a0ad;
+    --panel:#171f36;
+    --panel-hover:#212b4a;
+    --panel-text:#f4f0e6;
+    --radius:2px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--text);
+    font-family:'Work Sans',sans-serif;
+    font-size:16px;
+    line-height:1.6;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    margin:0;
+    color:var(--ink);
+  }
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;}
+  img,svg{display:block;max-width:100%;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 32px;}
+  @media(max-width:640px){.wrap{padding:0 20px;}}
+
+  /* NAV */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(10,14,23,0.85);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    max-width:1120px;margin:0 auto;padding:18px 32px;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .brand{font-family:'Fraunces',serif;font-weight:700;font-size:1.15rem;letter-spacing:0.01em;text-decoration:none;color:var(--ink);}
+  .brand span{color:var(--gold);}
+  .navlinks{display:flex;gap:28px;list-style:none;margin:0;padding:0;}
+  .navlinks a{
+    text-decoration:none;font-size:0.85rem;letter-spacing:0.04em;text-transform:uppercase;
+    color:var(--text-mute);font-family:'IBM Plex Mono',monospace;
+    padding-bottom:3px;border-bottom:1px solid transparent;transition:border-color .2s, color .2s;
+  }
+  .navlinks a:hover{color:var(--ink);border-color:var(--gold);}
+  .navtoggle{display:none;background:none;border:1px solid var(--line);border-radius:var(--radius);padding:8px 10px;font-family:'IBM Plex Mono',monospace;}
+  @media(max-width:800px){
+    .navlinks{position:fixed;top:60px;left:0;right:0;background:var(--paper);flex-direction:column;gap:0;border-bottom:1px solid var(--line);
+      max-height:0;overflow:hidden;transition:max-height .25s ease;}
+    .navlinks.open{max-height:400px;}
+    .navlinks a{padding:14px 32px;border-bottom:1px solid var(--line);width:100%;display:block;}
+    .navtoggle{display:block;}
+  }
+
+  section{padding:110px 0 90px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;
+    color:var(--teal);margin-bottom:14px;display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--teal);}
+
+  /* HERO */
+  #home{
+    padding-top:170px;padding-bottom:100px;position:relative;overflow:hidden;
+    background:
+      linear-gradient(var(--paper),var(--paper)),
+      repeating-linear-gradient(0deg, transparent, transparent 39px, var(--line) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, var(--line) 40px);
+    background-blend-mode:normal;
+    background-color:var(--paper);
+  }
+  #home::before{
+    content:"";position:absolute;inset:0;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(224,170,78,0.055) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(224,170,78,0.055) 40px);
+    mask-image:radial-gradient(ellipse 60% 70% at 70% 30%, black, transparent);
+    pointer-events:none;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:60px;align-items:center;position:relative;}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:48px;}}
+  .hero h1{font-size:clamp(2.4rem,5vw,3.7rem);line-height:1.06;letter-spacing:-0.01em;}
+  .hero h1 em{font-style:italic;font-weight:500;color:var(--gold);}
+  .hero p.tagline{
+    margin-top:22px;font-size:1.1rem;color:var(--text-mute);max-width:46ch;
+  }
+  .hero-cta{margin-top:36px;display:flex;gap:16px;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:var(--radius);
+    font-family:'IBM Plex Mono',monospace;font-size:0.85rem;letter-spacing:0.03em;text-decoration:none;
+    border:1px solid var(--ink);transition:transform .15s ease, background .2s ease, color .2s ease;
+  }
+  .btn-primary{background:var(--panel);color:var(--panel-text);border-color:var(--panel);}
+  .btn-primary:hover{transform:translateY(-2px);background:var(--panel-hover);border-color:var(--panel-hover);}
+  .btn-ghost{background:transparent;color:var(--ink);}
+  .btn-ghost:hover{transform:translateY(-2px);background:var(--paper-dim);}
+
+  .id-card{
+    background:var(--panel);color:var(--panel-text);border-radius:var(--radius);padding:30px;
+    position:relative;border:1px solid #263355;
+  }
+  .id-card::after{
+    content:"";position:absolute;top:14px;right:14px;width:8px;height:8px;border-radius:50%;background:var(--gold);
+  }
+  .id-photo{
+    width:84px;height:84px;border-radius:50%;object-fit:cover;
+    border:2px solid var(--gold);margin-bottom:18px;background:#0e1524;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif;font-size:1.6rem;color:var(--gold);
+  }
+  .id-card .role{font-family:'IBM Plex Mono',monospace;font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;color:#9fb0c9;margin-bottom:18px;}
+  .id-card .coord{font-family:'IBM Plex Mono',monospace;font-size:0.8rem;color:#c9d3e4;line-height:2;}
+  .id-card .coord b{color:var(--panel-text);font-weight:500;}
+  .id-card hr{border:none;border-top:1px solid #2c3e5f;margin:18px 0;}
+  .axis-tag{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:0.72rem;padding:4px 9px;border:1px solid #3a4d70;border-radius:20px;margin:3px 4px 0 0;color:#c9d3e4;}
+
+  /* ABOUT */
+  #about{background:var(--paper-dim);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .about-grid{display:grid;grid-template-columns:0.9fr 1.4fr;gap:64px;}
+  @media(max-width:860px){.about-grid{grid-template-columns:1fr;gap:36px;}}
+  .about-grid h2{font-size:2.1rem;max-width:9ch;}
+  .about-body p{color:var(--text-mute);max-width:62ch;}
+  .about-body p+p{margin-top:16px;}
+  .stat-row{display:flex;gap:36px;margin-top:32px;flex-wrap:wrap;}
+  .stat{border-left:2px solid var(--gold);padding-left:14px;}
+  .stat .num{font-family:'Fraunces',serif;font-size:2rem;color:var(--ink);}
+  .stat .lbl{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--text-mute);text-transform:uppercase;letter-spacing:0.06em;}
+
+  /* PROJECTS */
+  .proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:48px;}
+  @media(max-width:760px){.proj-grid{grid-template-columns:1fr;}}
+  .proj-card{
+    border:1px solid var(--line);border-radius:var(--radius);padding:28px;background:var(--paper);
+    transition:border-color .2s ease, transform .2s ease;position:relative;
+  }
+  .proj-card:hover{border-color:var(--teal);transform:translateY(-3px);}
+  .proj-card .tag{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--teal);}
+  .proj-card h3{margin-top:10px;font-size:1.3rem;}
+  .proj-card p{color:var(--text-mute);margin-top:10px;font-size:0.95rem;}
+  .proj-card ul{margin:14px 0 0;padding-left:18px;color:var(--text-mute);font-size:0.9rem;}
+  .proj-card ul li{margin-bottom:5px;}
+  .proj-card .tools{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px;}
+  .chip{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;background:var(--paper-dim);border:1px solid var(--line);padding:3px 8px;border-radius:20px;color:var(--ink-soft);}
+
+  /* SKILLS */
+  #skills{background:var(--paper-dim);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .skills-layout{display:grid;grid-template-columns:1.15fr 0.85fr;gap:56px;margin-top:44px;align-items:start;}
+  @media(max-width:900px){.skills-layout{grid-template-columns:1fr;}}
+  .matrix-wrap{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px;}
+  .matrix-caption{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--text-mute);margin-top:14px;line-height:1.6;}
+  .soft-skills h3, .lang-block h3{font-size:1.05rem;margin-bottom:16px;font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-soft);font-weight:500;}
+  .pill-group{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px;}
+  .pill{font-family:'Work Sans',sans-serif;font-size:0.85rem;background:var(--paper);border:1px solid var(--line);padding:7px 14px;border-radius:20px;}
+  .lang-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:0.92rem;}
+  .lang-row:last-child{border-bottom:none;}
+  .lang-row .fluency{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:var(--gold);text-transform:uppercase;}
+
+  /* RESUME / TIMELINE */
+  .resume-top{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;}
+  .timeline{margin-top:52px;border-left:2px solid var(--line);padding-left:36px;position:relative;}
+  .tl-item{position:relative;padding-bottom:44px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:"";position:absolute;left:-42px;top:4px;width:11px;height:11px;border-radius:50%;
+    background:var(--paper);border:2px solid var(--gold);
+  }
+  .tl-date{font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:var(--teal);letter-spacing:0.05em;text-transform:uppercase;margin-bottom:6px;}
+  .tl-item h3{font-size:1.2rem;}
+  .tl-item .org{color:var(--text-mute);font-size:0.92rem;margin-top:2px;margin-bottom:10px;font-style:italic;}
+  .tl-item ul{margin:0;padding-left:18px;color:var(--text-mute);font-size:0.92rem;}
+  .tl-item ul li{margin-bottom:5px;}
+  .edu-block{margin-top:56px;border-top:1px solid var(--line);padding-top:36px;}
+  .edu-row{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:6px;}
+  .edu-row:last-child{border:none;}
+  .edu-row .deg{font-weight:500;}
+  .edu-row .yr{font-family:'IBM Plex Mono',monospace;color:var(--text-mute);font-size:0.85rem;}
+
+  /* CONTACT */
+  #contact{
+    background:#050810;color:var(--panel-text);border-radius:0;
+  }
+  #contact .eyebrow{color:var(--gold);}
+  #contact .eyebrow::before{background:var(--gold);}
+  #contact h2{color:var(--panel-text);font-size:2.3rem;max-width:14ch;}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:44px;}
+  @media(max-width:760px){.contact-grid{grid-template-columns:1fr;}}
+  .contact-list{list-style:none;margin:0;padding:0;}
+  .contact-list li{padding:16px 0;border-bottom:1px solid #2c3e5f;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
+  .contact-list li:last-child{border-bottom:none;}
+  .contact-list .lbl{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:#8ea0bf;text-transform:uppercase;letter-spacing:0.06em;}
+  .contact-list a{text-decoration:none;font-size:1rem;color:var(--panel-text);border-bottom:1px solid transparent;}
+  .contact-list a:hover{border-color:var(--gold);}
+  .contact-note{color:#b7c2d6;font-size:0.95rem;max-width:40ch;}
+  .contact-note strong{color:var(--panel-text);}
+
+  footer{background:#050810;color:#8ea0bf;text-align:center;padding:24px 0;font-family:'IBM Plex Mono',monospace;font-size:0.75rem;border-top:1px solid #2c3e5f;}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1;transform:none;transition:none;}
+    .proj-card:hover, .btn:hover{transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#home" class="brand">WN<span>.</span></a>
+    <ul class="navlinks" id="navlinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#resume">Résumé</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="navtoggle mono" id="navtoggle" aria-label="Toggle menu">☰</button>
+  </nav>
+</header>
+
+<!-- HOME -->
+<section id="home">
+  <div class="wrap hero-grid">
+    <div class="hero reveal in">
+      <div class="eyebrow">Nairobi, Kenya</div>
+      <h1>Wycliffe Nyaosi builds the bridge between <em>numbers</em> and <em>narrative</em>.</h1>
+      <p class="tagline">A mathematics &amp; computer science graduate working across data visualization, graphic design, and marketing strategy — turning raw information into things people actually understand.</p>
+      <div class="hero-cta">
+        <a href="#work" class="btn btn-primary">View my work →</a>
+        <a href="Wycliffe Nyakundi Nyaosi Resume.pdf" class="btn btn-ghost" download>Download CV ↓</a>
+      </div>
+    </div>
+    <div class="id-card reveal in">
+      <img src="IMG_229.jpg" alt="Wycliffe Nyaosi" class="id-photo" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'id-photo',textContent:'WN'}))">
+      <div class="role">Current position</div>
+      <h3 style="color:var(--panel-text);font-size:1.3rem;">Marketing Manager</h3>
+      <div class="coord mono" style="margin-top:4px;">Kamulu Programme of Disabled Persons</div>
+      <hr>
+      <div class="coord">
+        <div><b>Field</b> — Mathematics &amp; Computer Science</div>
+        <div><b>Based</b> — Nairobi, Kenya</div>
+        <div><b>Site</b> — wibusolutions.com</div>
+      </div>
+      <hr>
+      <div class="role" style="margin-bottom:8px;">Disciplines</div>
+      <span class="axis-tag">Data Analysis</span>
+      <span class="axis-tag">Graphic Design</span>
+      <span class="axis-tag">Marketing</span>
+      <span class="axis-tag">IT Support</span>
+      <span class="axis-tag">Teaching</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <div class="eyebrow">About</div>
+      <h2>Two ways of thinking, one skill set.</h2>
+    </div>
+    <div class="about-body reveal">
+      <p>I graduated from Taita Taveta University with a Bachelor of Mathematics and Computer Science (Second Class Honours, Upper Division) in 2024, and I've spent the year and a half since putting that analytical training to work in unexpected places — lecture halls, marketing budgets, and design software.</p>
+      <p>Day to day, that means moving between Tableau and Power BI dashboards, Adobe Illustrator and Photoshop layouts, and WordPress builds — then stepping back to explain what any of it means to a non-technical audience, whether that's a classroom of design students or a marketing team weighing where to spend a budget.</p>
+      <p>I'm drawn to work that sits at that intersection: dashboards that are actually readable, brand materials backed by real market research, and websites that are both functional and well-designed.</p>
+      <div class="stat-row">
+        <div class="stat"><div class="num">4</div><div class="lbl">Roles since 2024</div></div>
+        <div class="stat"><div class="num">2</div><div class="lbl">Languages, fluent</div></div>
+        <div class="stat"><div class="num">2019–24</div><div class="lbl">BSc Mathematics &amp; CS</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED WORK -->
+<section id="work">
+  <div class="wrap">
+    <div class="eyebrow reveal">Featured Work</div>
+    <h2 class="reveal" style="font-size:2.1rem;max-width:20ch;">Selected work drawn from my recent roles.</h2>
+    <div class="proj-grid">
+      <div class="proj-card reveal">
+        <div class="tag">Data Visualization</div>
+        <h3>Data-Driven Reporting &amp; Dashboards</h3>
+        <p>As Information Expert at Kamulu Programme of Disabled Persons, I turned large, messy datasets into infographics, dashboards, and reports people could actually act on.</p>
+        <ul>
+          <li>Built visuals in Tableau and Power BI from raw Excel/Sheets data</li>
+          <li>Designed user-friendly interfaces for presenting complex information</li>
+          <li>Advised on ethical, privacy-compliant data handling</li>
+        </ul>
+        <div class="tools"><span class="chip">Tableau</span><span class="chip">Power BI</span><span class="chip">Excel</span><span class="chip">Illustrator</span></div>
+      </div>
+      <div class="proj-card reveal">
+        <div class="tag">Marketing Strategy</div>
+        <h3>Brand &amp; Campaign Management</h3>
+        <p>As Marketing Manager, I run the marketing budget end-to-end — from market research to campaign execution to keeping every channel on-brand.</p>
+        <ul>
+          <li>Manage marketing budget and resource allocation for ROI</li>
+          <li>Research trends, customer needs, and competitor strategy</li>
+          <li>Maintain brand consistency across all channels</li>
+        </ul>
+        <div class="tools"><span class="chip">Market Research</span><span class="chip">Brand Strategy</span><span class="chip">Budgeting</span></div>
+      </div>
+      <div class="proj-card reveal">
+        <div class="tag">Web &amp; Digital Design</div>
+        <h3>Websites &amp; Digital Platforms</h3>
+        <p>Designed and maintained websites and digital platforms using HTML, CSS, and WordPress — optimizing digital assets for efficient storage and retrieval.</p>
+        <ul>
+          <li>Built and maintained WordPress sites for client use</li>
+          <li>Wrote HTML/CSS for design-led web pages</li>
+          <li>Organized digital assets via Adobe Bridge and cloud tools</li>
+        </ul>
+        <div class="tools"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">WordPress</span></div>
+      </div>
+      <div class="proj-card reveal">
+        <div class="tag">Design Education</div>
+        <h3>Computer Applications &amp; Design Curriculum</h3>
+        <p>As Lecturer at NAIC College, I built and taught courses spanning office applications, graphic design software, and beginner web coding.</p>
+        <ul>
+          <li>Developed lesson plans across Office Suite, Photoshop, Illustrator, InDesign</li>
+          <li>Taught HTML/CSS basics for design-related applications</li>
+          <li>Assessed students through exams, projects, and portfolio review</li>
+        </ul>
+        <div class="tools"><span class="chip">Curriculum Design</span><span class="chip">Adobe Suite</span><span class="chip">HTML/CSS</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow reveal">Skills</div>
+    <h2 class="reveal" style="font-size:2.1rem;max-width:16ch;">Where analytical meets creative.</h2>
+    <div class="skills-layout">
+      <div class="reveal">
+        <div class="matrix-wrap">
+          <svg id="matrix" viewBox="0 0 560 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Skill matrix plotting tools by analytical versus creative weighting"></svg>
+        </div>
+        <p class="matrix-caption">Each point is a tool or ability I use regularly, plotted by how analytical vs. creative it leans, and how often I reach for it (dot size = frequency of use).</p>
+      </div>
+      <div>
+        <div class="soft-skills reveal">
+          <h3>Soft Skills</h3>
+          <div class="pill-group">
+            <span class="pill">Project Management</span>
+            <span class="pill">Leadership</span>
+            <span class="pill">Public Relations</span>
+            <span class="pill">Effective Communication</span>
+            <span class="pill">Teamwork</span>
+            <span class="pill">Critical Thinking</span>
+            <span class="pill">Time Management</span>
+            <span class="pill">Customer Service</span>
+          </div>
+        </div>
+        <div class="lang-block reveal">
+          <h3>Languages</h3>
+          <div class="lang-row"><span>English</span><span class="fluency">Fluent</span></div>
+          <div class="lang-row"><span>Swahili</span><span class="fluency">Fluent</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESUME -->
+<section id="resume">
+  <div class="wrap">
+    <div class="resume-top">
+      <div class="reveal">
+        <div class="eyebrow">Résumé</div>
+        <h2 style="font-size:2.1rem;">Experience &amp; education.</h2>
+      </div>
+      <a href="Wycliffe_Nyaosi_CV.pdf" class="btn btn-primary reveal" download>Download full CV ↓</a>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-date">2024 — Present</div>
+        <h3>Marketing Manager</h3>
+        <div class="org">Kamulu Programme of Disabled Persons</div>
+        <ul>
+          <li>Create and manage the marketing budget, optimizing ROI</li>
+          <li>Oversee market research on trends, customer needs, and competitors</li>
+          <li>Develop and execute marketing strategy aligned to company goals</li>
+          <li>Monitor brand consistency across all channels and materials</li>
+        </ul>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-date">2024 — 2025</div>
+        <h3>Lecturer, Computer Applications &amp; Graphic Design</h3>
+        <div class="org">NAIC College</div>
+        <ul>
+          <li>Delivered courses on Microsoft Office Suite, Google Workspace, database management</li>
+          <li>Instructed students in Photoshop, Illustrator, and InDesign</li>
+          <li>Taught coding basics (HTML/CSS) for design-related applications</li>
+          <li>Assessed performance through exams, projects, and portfolio reviews</li>
+        </ul>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-date">Jan 2024 — Sep 2024</div>
+        <h3>Information Expert</h3>
+        <div class="org">Kamulu Programme of Disabled Persons</div>
+        <ul>
+          <li>Designed data-driven visuals — infographics, dashboards, reports — with Illustrator and Tableau</li>
+          <li>Managed and organized large datasets for design and business use</li>
+          <li>Designed and maintained websites and digital platforms (HTML, CSS, WordPress)</li>
+          <li>Collaborated across marketing, IT, and product teams</li>
+        </ul>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-date">Jan 2024 — Sep 2024</div>
+        <h3>General Cyber Services Assistant</h3>
+        <div class="org">Empire Entertainment Co.</div>
+        <ul>
+          <li>Managed and maintained computer systems and software for customer use</li>
+          <li>Provided graphic design services — posters, flyers, social media graphics</li>
+          <li>Ensured secure, efficient handling of customer data and transactions</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="edu-block reveal">
+      <h3 style="font-family:'IBM Plex Mono',monospace;font-size:1.05rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-soft);font-weight:500;margin-bottom:6px;">Education</h3>
+      <div class="edu-row">
+        <span class="deg">Bachelor of Mathematics and Computer Science — Second Class Honours (Upper), Taita Taveta University</span>
+        <span class="yr">2019 – 2024</span>
+      </div>
+      <div class="edu-row">
+        <span class="deg">Kenya Certificate of Secondary Education</span>
+        <span class="yr">2014 – 2018</span>
+      </div>
+      <div class="edu-row">
+        <span class="deg">Kenya Certificate of Primary Education</span>
+        <span class="yr">2004 – 2013</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="eyebrow">Get in touch</div>
+    <h2>Let's talk data, design, or your next campaign.</h2>
+    <div class="contact-grid">
+      <ul class="contact-list">
+        <li><span class="lbl">Email</span><a href="mailto:wycliffenyaosi6@gmail.com">wycliffenyaosi6@gmail.com</a></li>
+        <li><span class="lbl">Phone</span><a href="tel:+254758133784">+254 758 133 784</a></li>
+        <li><span class="lbl">Website</span><a href="https://www.wibusolutions.com" target="_blank" rel="noopener">wibusolutions.com</a></li>
+        <li><span class="lbl">Location</span><span>Nairobi, Kenya</span></li>
+      </ul>
+      <div>
+        <p class="contact-note">Open to roles and projects spanning <strong>data visualization</strong>, <strong>graphic design</strong>, and <strong>marketing strategy</strong>. Full references available on request.</p>
+        <a href="mailto:wycliffenyaosi6@gmail.com" class="btn btn-primary" style="margin-top:24px;border-color:#2c3e5f;">Say hello →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Wycliffe Nyakundi Nyaosi — where data matters.
+</footer>
+
+<script>
+  // mobile nav
+  const navtoggle = document.getElementById('navtoggle');
+  const navlinks = document.getElementById('navlinks');
+  navtoggle.addEventListener('click', () => navlinks.classList.toggle('open'));
+  navlinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navlinks.classList.remove('open')));
+
+  // reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+
+  // skill matrix — analytical (x) vs creative (y), size = frequency
+  const skills = [
+    {name:"Tableau", x:0.90, y:0.30, r:9},
+    {name:"Power BI", x:0.92, y:0.22, r:8},
+    {name:"Excel / Sheets", x:0.85, y:0.15, r:9},
+    {name:"Data Analysis", x:0.88, y:0.35, r:8},
+    {name:"HTML/CSS", x:0.65, y:0.55, r:8},
+    {name:"WordPress", x:0.55, y:0.60, r:7},
+    {name:"Network Troubleshoot.", x:0.80, y:0.10, r:6},
+    {name:"Photoshop", x:0.30, y:0.90, r:9},
+    {name:"Illustrator", x:0.28, y:0.92, r:9},
+    {name:"InDesign", x:0.25, y:0.85, r:7},
+    {name:"CorelDRAW", x:0.22, y:0.78, r:6},
+    {name:"Canva", x:0.20, y:0.72, r:7},
+    {name:"Adobe Bridge", x:0.45, y:0.65, r:5},
+    {name:"Market Research", x:0.60, y:0.45, r:7},
+    {name:"Brand Strategy", x:0.45, y:0.70, r:8},
+  ];
+
+  const svg = document.getElementById('matrix');
+  const W = 560, H = 420, PAD = 56;
+  const ns = "http://www.w3.org/2000/svg";
+  function el(tag, attrs){ const e = document.createElementNS(ns, tag); for(const k in attrs) e.setAttribute(k, attrs[k]); return e; }
+
+  // axes
+  svg.appendChild(el('line',{x1:PAD,y1:H-PAD,x2:W-24,y2:H-PAD,stroke:'#2e3852','stroke-width':1}));
+  svg.appendChild(el('line',{x1:PAD,y1:H-PAD,x2:PAD,y2:20,stroke:'#2e3852','stroke-width':1}));
+
+  const xlabel = el('text',{x:W/2,y:H-16,'text-anchor':'middle','font-family':'IBM Plex Mono, monospace','font-size':'11','fill':'#98a0ad'});
+  xlabel.textContent = 'ANALYTICAL →';
+  svg.appendChild(xlabel);
+
+  const ylabel = el('text',{x:0,y:0,'text-anchor':'middle','font-family':'IBM Plex Mono, monospace','font-size':'11','fill':'#98a0ad',transform:`translate(18,${H/2}) rotate(-90)`});
+  ylabel.textContent = 'CREATIVE →';
+  svg.appendChild(ylabel);
+
+  skills.forEach((s, i) => {
+    const cx = PAD + s.x * (W - PAD - 30);
+    const cy = (H - PAD) - s.y * (H - PAD - 30);
+    const isTeal = s.y > s.x;
+    const color = isTeal ? '#45b6ab' : '#e0aa4e';
+
+    const circle = el('circle',{cx, cy, r:0, fill:color, 'fill-opacity':'0.16', stroke:color, 'stroke-width':'1.4'});
+    svg.appendChild(circle);
+    circle.animate([{r:0},{r:s.r}], {duration:600, delay:i*45, fill:'forwards', easing:'ease-out'});
+    setTimeout(()=>circle.setAttribute('r', s.r), i*45 + 600);
+
+    const dot = el('circle',{cx, cy, r:2.2, fill:color});
+    svg.appendChild(dot);
+
+    const label = el('text',{x:cx, y:cy - s.r - 6, 'text-anchor':'middle', 'font-family':'IBM Plex Mono, monospace', 'font-size':'9.5', fill:'#d7d2c4', opacity:'0'});
+    label.textContent = s.name;
+    svg.appendChild(label);
+    label.animate([{opacity:0},{opacity:1}], {duration:500, delay:i*45+300, fill:'forwards'});
+  });
+</script>
+
+</body>
+</html>
